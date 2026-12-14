@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise L&amp;D — Portal Assessment &amp; Approval HR</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Pustaka jQuery 2.2.4 (100% jQuery 2.x Compliant) -->
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js"
+          integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44="
+          crossorigin="anonymous"></script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET DASAR
+    ====================================================================== */
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --secondary: #475569;
+      --secondary-hover: #334155;
+      --success: #15803d;
+      --success-hover: #166534;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --warning: #a16207;
+      --warning-bg: #fefce8;
+      --warning-border: #fde047;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+
+    /* =====================================================================
+       2. TYPOGRAPHY, CARD & HEADER UTAMA
+    ====================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .header-top h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .header-top p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-dark {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      margin: 0 0 18px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       3. ROLE PILLS & STATUS PILLS
+    ====================================================================== */
+    .role-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .role-employee {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .role-hr {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .pill-approved {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .pill-rejected {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* =====================================================================
+       4. HALAMAN LOGIN (AUTHENTICATION VIEW)
+    ====================================================================== */
+    .auth-container {
+      max-width: 460px;
+      margin: 28px auto;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-brand {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .auth-card h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .auth-card p {
+      margin: 0 0 22px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .role-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .role-option {
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .role-option:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .role-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .role-option-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .role-option-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .quick-accounts {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .quick-accounts-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .quick-account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-quick-fill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.81rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .btn-quick-fill:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .user-identity {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       5. FORM ELEMENTS, GRID & CONDITIONAL PANELS
+    ====================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .required-mark {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+    }
+
+    .readonly-field {
+      background-color: #f1f5f9 !important;
+      color: #334155 !important;
+      cursor: not-allowed;
+    }
+
+    .help-text {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .conditional-panel {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid #dbeafe;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checkbox-card-text strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .checkbox-card-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       6. UPLOAD & PREVIEW GAMBAR SERTIFIKAT
+    ====================================================================== */
+    .file-upload-box {
+      border: 1.5px dashed #94a3b8;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .file-upload-box input[type="file"] {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    .cert-preview-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .cert-preview-flex {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .cert-preview-flex img {
+      width: 150px;
+      height: 98px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    /* =====================================================================
+       7. DELIVERABLES / POIN KOMPETENSI DINAMIS
+    ====================================================================== */
+    .deliverable-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .deliverable-item input {
+      flex: 1;
+    }
+
+    /* =====================================================================
+       8. BUTTONS
+    ====================================================================== */
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      padding: 8px 14px;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    /* =====================================================================
+       9. STATUS BANNERS & JSON OUTPUT
+    ====================================================================== */
+    .status-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .status-loading {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .status-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    pre.json-output {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-size: 0.79rem;
+      margin: 8px 0 0 0;
+    }
+
+    /* =====================================================================
+       10. DASHBOARD HR: KPI CARDS, TOOLBAR & SUBMISSION CARDS
+    ====================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .kpi-pending .kpi-value { color: var(--warning); }
+    .kpi-approved .kpi-value { color: var(--success); }
+    .kpi-rejected .kpi-value { color: var(--danger); }
+
+    .hr-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+    }
+
+    .hr-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .submission-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left-width: 5px;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-border-pending { border-left-color: #eab308; }
+    .status-border-approved { border-left-color: #16a34a; }
+    .status-border-rejected { border-left-color: #dc2626; }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-title {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sub-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sub-details {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .sub-details > div {
+      margin-bottom: 5px;
+    }
+
+    .evidence-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .evidence-link:hover {
+      text-decoration: underline;
+    }
+
+    .hr-cert-evidence-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 10px 0;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+    }
+
+    .hr-cert-evidence-box img {
+      width: 156px;
+      height: 102px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+    }
+
+    .detail-list {
+      margin: 6px 0 8px 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 3px;
+    }
+
+    .hr-decision-log {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .hr-action-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE ADAPTATION (MOBILE & TABLET)
+    ====================================================================== */
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 10px 36px 10px;
+      }
+
+      .card, .app-header, .auth-card {
+        padding: 18px 16px;
+      }
+
+      .form-grid,
+      .role-selector-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .deliverable-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- =====================================================================
+       HALAMAN LOGIN (AUTHENTICATION GATEWAY)
+  ====================================================================== -->
+  <section id="auth-view" class="auth-container">
+    <div class="auth-card">
+      <span class="auth-brand">Corporate L&amp;D Portal</span>
+      <h1>Masuk ke Sistem Assessment</h1>
+      <p>Gunakan kredensial perusahaan Anda untuk mengajukan bukti pelatihan atau melakukan verifikasi HR.</p>
+
+      <div id="auth-error-box" class="status-banner status-error" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label>Pilih Peran Akses</label>
+          <div class="role-selector-grid">
+            <button type="button" class="role-option selected" data-role="employee">
+              <span class="role-option-title">Karyawan</span>
+              <span class="role-option-sub">Submit &amp; pantau evidence</span>
+            </button>
+            <button type="button" class="role-option" data-role="hr">
+              <span class="role-option-title">HR Reviewer</span>
+              <span class="role-option-sub">Verifikasi &amp; approval</span>
+            </button>
+          </div>
+          <input type="hidden" id="login-role" name="role" value="employee">
+        </div>
+
+        <div class="form-group">
+          <label for="login-email">Email Perusahaan <span class="required-mark">*</span></label>
+          <input type="email" id="login-email" name="email" placeholder="nama.karyawan@corp.id" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Kata Sandi <span class="required-mark">*</span></label>
+          <input type="password" id="login-password" name="password" placeholder="Masukkan kata sandi" required>
+        </div>
+
+        <button type="submit" id="btn-login-submit" style="width: 100%; padding: 11px;">Masuk ke Portal</button>
+      </form>
+
+      <div id="auth-loading-box" class="status-banner status-loading">Memverifikasi sesi pengguna...</div>
+
+      <!-- Akun Demo Siap Pakai untuk Pengujian Cepat -->
+      <div class="quick-accounts">
+        <span class="quick-accounts-label">Akun Simulasi Terdaftar (Klik untuk isi otomatis):</span>
+        <div class="quick-account-list">
+          <button type="button" class="btn-quick-fill" data-email="raka.pratama@corp.id" data-pass="emp2026" data-role="employee">
+            <span><strong>Raka Pratama</strong> (Karyawan — Web Engineering)</span>
+            <span class="role-pill role-employee" style="font-size:0.68rem;">Employee</span>
+          </button>
+          <button type="button" class="btn-quick-fill" data-email="siti.rahmawati@corp.id" data-pass="emp2026" data-role="employee">
+            <span><strong>Siti Rahmawati</strong> (Karyawan — Frontend Squad)</span>
+            <span class="role-pill role-employee" style="font-size:0.68rem;">Employee</span>
+          </button>
+          <button type="button" class="btn-quick-fill" data-email="nadia.kusuma@corp.id" data-pass="hr2026" data-role="hr">
+            <span><strong>Nadia Kusuma</strong> (HR L&amp;D Specialist)</span>
+            <span class="role-pill role-hr" style="font-size:0.68rem;">HR Reviewer</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       WORKSPACE UTAMA (DITAMPILKAN SETELAH LOGIN BERHASIL)
+  ====================================================================== -->
+  <div id="workspace-view" style="display: none;">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1>Portal Assessment Pelatihan &amp; Approval HR</h1>
+          <p>Sistem Pengajuan Bukti Penyelesaian Kursus &amp; Verifikasi Kompetensi Internal</p>
+        </div>
+        <div class="tech-badges">
+          <span class="badge badge-dark" id="jquery-version-badge">jQuery 2.x</span>
+          <span class="badge">RBAC Session</span>
+          <span class="badge">AJAX JSON (cache: false)</span>
+        </div>
+      </div>
+
+      <!-- Informasi Sesi Pengguna Aktif & Tombol Logout -->
+      <div class="session-bar">
+        <div class="user-identity">
+          <span id="session-role-badge" class="role-pill role-employee">Karyawan</span>
+          <strong id="session-user-name">-</strong>
+          <span style="color: var(--text-muted);" id="session-user-meta">-</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-logout" class="btn-outline">Keluar (Ganti Akun)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         PORTAL KARYAWAN: FORM SUBMIT + RIWAYAT STATUS PENGAJUAN PRIBADI
+    ==================================================================== -->
+    <div id="employee-workspace" style="display: none;">
+      <section id="section-employee" class="card">
+        <div class="section-header">
+          <h2>Pengajuan Assessment &amp; Bukti Kursus</h2>
+          <span class="role-pill role-employee">Formulir Peserta</span>
+        </div>
+        <p class="section-subtitle">
+          Lengkapi detail kursus dan lampirkan bukti praktik Anda. Pengajuan akan diteruskan ke antrean verifikasi tim HR L&amp;D.
+        </p>
+
+        <div id="form-error-box" class="status-banner status-error" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+        <form id="assessment-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama-karyawan">Nama Lengkap Karyawan <span class="required-mark">*</span></label>
+              <input type="text" id="nama-karyawan" name="nama_karyawan" class="readonly-field" readonly required>
+            </div>
+
+            <div class="form-group">
+              <label for="nik-divisi">NIK &amp; Divisi / Departemen <span class="required-mark">*</span></label>
+              <input type="text" id="nik-divisi" name="nik_divisi" class="readonly-field" readonly required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="judul-kursus">Judul Kursus / Pelatihan <span class="required-mark">*</span></label>
+              <input type="text" id="judul-kursus" name="judul_kursus" value="jQuery 2.x & AJAX Interactive Web Development (ZENVA)" required>
+            </div>
+
+            <div class="form-group">
+              <label for="instruktur-platform">Platform &amp; Instruktur <span class="required-mark">*</span></label>
+              <input type="text" id="instruktur-platform" name="instruktur_platform" value="ZENVA — Pablo Farias Navarro" required>
+            </div>
+          </div>
+
+          <!-- DROPDOWN KONDISIONAL: KATEGORI BUKTI ASSESSMENT -->
+          <div class="form-group">
+            <label for="jenis-evidence">Kategori Bukti Assessment Utama <span class="required-mark">*</span></label>
+            <select id="jenis-evidence" name="jenis_evidence">
+              <option value="sertifikat_project">Sertifikat Kelulusan + Mini-Project Web (GitHub / Live Demo)</option>
+              <option value="implementasi_kantor">Implementasi Langsung pada Modul / Aplikasi Internal Kantor</option>
+              <option value="ujian_sertifikasi">Sertifikasi Resmi / Ujian Kompetensi Terverifikasi</option>
+            </select>
+          </div>
+
+          <!-- PANEL KONDISIONAL 1: SERTIFIKAT & MINI-PROJECT -->
+          <div id="panel-project" class="conditional-panel" style="display: block;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="url-sertifikat">Link Verifikasi Sertifikat <span class="required-mark">*</span></label>
+                <input type="url" id="url-sertifikat" name="url_sertifikat" placeholder="https://academy.zenva.com/certificate/..." value="https://academy.zenva.com/certificate/zenva-jquery2-2026">
+              </div>
+              <div class="form-group">
+                <label for="url-github">Link Repository GitHub / Live Demo <span class="required-mark">*</span></label>
+                <input type="url" id="url-github" name="url_github" placeholder="https://github.com/username/jquery-ajax-project" value="https://github.com/raka-dev/jquery2-ajax-assessment">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="file-sertifikat">Upload Gambar Bukti Sertifikat (PNG, JPG, WebP — Maks. 3 MB) <span class="required-mark">*</span></label>
+              <div class="file-upload-box">
+                <input type="file" id="file-sertifikat" accept="image/png, image/jpeg, image/webp">
+                <span class="help-text">Gambar sertifikat yang diunggah akan langsung ditampilkan beserta tautannya pada dashboard HR Reviewer.</span>
+              </div>
+
+              <!-- LIVE PREVIEW GAMBAR SERTIFIKAT -->
+              <div id="cert-preview-wrapper" class="cert-preview-card">
+                <div class="cert-preview-flex">
+                  <img id="cert-preview-img" src="" alt="Pratinjau Gambar Sertifikat">
+                  <div style="flex: 1; min-width: 190px;">
+                    <div id="cert-file-name" style="font-weight: 700; font-size: 0.88rem; color: var(--text-main);">-</div>
+                    <div id="cert-file-meta" style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 8px 0;">-</div>
+                    <div class="btn-row">
+                      <a id="cert-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="evidence-link" style="font-size: 0.82rem;">Buka Ukuran Penuh &rarr;</a>
+                      <button type="button" id="btn-remove-cert-img" class="btn-danger" style="padding: 5px 10px; font-size: 0.78rem;">Hapus Gambar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL KONDISIONAL 2: IMPLEMENTASI KANTOR -->
+          <div id="panel-kantor" class="conditional-panel">
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="nama-sistem">Nama Sistem / Modul Aplikasi Kantor <span class="required-mark">*</span></label>
+                <input type="text" id="nama-sistem" name="nama_sistem" placeholder="Contoh: Modul Filter Inventaris AJAX">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="nama-reviewer-teknis">Nama Tech Lead / Reviewer Teknis <span class="required-mark">*</span></label>
+                <input type="text" id="nama-reviewer-teknis" name="nama_reviewer_teknis" placeholder="Contoh: Dimas Prakoso (Engineering Manager)">
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL KONDISIONAL 3: UJIAN SERTIFIKASI -->
+          <div id="panel-ujian" class="conditional-panel">
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="id-kredensial">ID Kredensial Sertifikat <span class="required-mark">*</span></label>
+                <input type="text" id="id-kredensial" name="id_kredensial" placeholder="Contoh: ZNV-JQ2-88412">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="skor-akhir">Skor Akhir Kelulusan (%) <span class="required-mark">*</span></label>
+                <input type="number" id="skor-akhir" name="skor_akhir" min="0" max="100" placeholder="95">
+              </div>
+            </div>
+          </div>
+
+          <!-- DOM MANIPULATION & TRAVERSING: POIN KOMPETENSI YANG DIPRAKTIKKAN -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label style="margin-bottom: 0;">Rincian Kompetensi / Fitur yang Dipraktikkan <span class="required-mark">*</span></label>
+              <span class="badge">Total Poin: <strong id="jumlah-poin-badge" style="margin-left: 4px;">2</strong></span>
+            </div>
+            <div id="daftar-poin-container">
+              <div class="deliverable-item">
+                <input type="text" name="poin_bukti[]" value="Manipulasi DOM dinamis & event delegation menggunakan jQuery 2.x (.on, .closest, .append)">
+                <button type="button" class="btn-danger btn-hapus-poin" title="Hapus poin ini">Hapus</button>
+              </div>
+              <div class="deliverable-item">
+                <input type="text" name="poin_bukti[]" value="Integrasi AJAX JSON dengan cache: false serta form kondisional (dropdown & checkbox)">
+                <button type="button" class="btn-danger btn-hapus-poin" title="Hapus poin ini">Hapus</button>
+              </div>
+            </div>
+            <button type="button" id="btn-tambah-poin" class="btn-secondary" style="margin-top: 4px;">+ Tambah Poin Kompetensi</button>
+          </div>
+
+          <!-- CHECKBOX KONDISIONAL 1: REIMBURSEMENT -->
+          <label class="checkbox-card" for="cb-reimbursement">
+            <input type="checkbox" id="cb-reimbursement" name="ajukan_reimbursement" value="ya">
+            <span class="checkbox-card-text">
+              <strong>Ajukan Klaim Reimbursement Biaya Kursus</strong>
+              <span>Centang opsi ini jika biaya pembelian lisensi kursus ditanggung pribadi dan ingin diklaim ke HR.</span>
+            </span>
+          </label>
+
+          <div id="panel-reimbursement" class="conditional-panel">
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="nominal-biaya">Nominal Biaya Kursus (IDR) <span class="required-mark">*</span></label>
+                <input type="number" id="nominal-biaya" name="nominal_biaya" placeholder="350000">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="nomor-invoice">Nomor Invoice / Kwitansi Pembayaran <span class="required-mark">*</span></label>
+                <input type="text" id="nomor-invoice" name="nomor_invoice" placeholder="INV-ZENVA-2026-089">
+              </div>
+            </div>
+          </div>
+
+          <!-- CHECKBOX KONDISIONAL 2: KNOWLEDGE SHARING SESSION -->
+          <label class="checkbox-card" for="cb-sharing-session">
+            <input type="checkbox" id="cb-sharing-session" name="sharing_session" value="ya">
+            <span class="checkbox-card-text">
+              <strong>Bersedia Membawakan Internal Knowledge Sharing Session</strong>
+              <span>Dapatkan poin tambahan KPI L&amp;D dengan mempresentasikan materi kursus kepada rekan satu divisi.</span>
+            </span>
+          </label>
+
+          <div id="panel-sharing" class="conditional-panel">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="topik-sharing">Usulan Topik Sharing Session <span class="required-mark">*</span></label>
+              <input type="text" id="topik-sharing" name="topik_sharing" placeholder="Contoh: Best Practice AJAX Anti-Cache & DOM Manipulation di jQuery 2.x">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 20px;">
+            <button type="submit" id="btn-submit-assessment">Kirim Assessment ke HR (AJAX POST)</button>
+            <button type="button" id="btn-reset-form" class="btn-outline">Reset Formulir</button>
+          </div>
+        </form>
+
+        <div id="submit-loading-box" class="status-banner status-loading">
+          Mengirimkan pengajuan assessment ke server HR melalui AJAX POST...
+        </div>
+        <div id="submit-success-box" class="status-banner status-success"></div>
+      </section>
+
+      <!-- RIWAYAT PENGAJUAN KARYAWAN YANG SEDANG LOGIN -->
+      <section id="section-employee-history" class="card">
+        <div class="section-header">
+          <h2>Riwayat Pengajuan &amp; Status Approval Saya</h2>
+          <span class="badge" id="my-submissions-count">0 pengajuan</span>
+        </div>
+        <p class="section-subtitle">
+          Pantau hasil tinjauan tim HR beserta catatan verifikasi untuk setiap assessment yang telah Anda ajukan.
+        </p>
+        <div id="employee-history-list"></div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         DASHBOARD HR: VERIFIKASI & APPROVAL (KHUSUS PERAN HR REVIEWER)
+    ==================================================================== -->
+    <div id="hr-workspace" style="display: none;">
+      <section id="section-hr" class="card">
+        <div class="section-header">
+          <h2>Dashboard Verifikasi &amp; Approval HR</h2>
+          <span class="role-pill role-hr">Akses HR L&amp;D</span>
+        </div>
+        <p class="section-subtitle">
+          Tinjau bukti sertifikat, tautan proyek, dan rincian kompetensi karyawan, lalu tetapkan keputusan <strong>Approve</strong> atau <strong>Reject</strong>.
+        </p>
+
+        <!-- RINGKASAN KPI APPROVAL HR -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">Total Pengajuan</span>
+            <span class="kpi-value" id="kpi-total">0</span>
+          </div>
+          <div class="kpi-box kpi-pending">
+            <span class="kpi-label">Menunggu Review</span>
+            <span class="kpi-value" id="kpi-pending">0</span>
+          </div>
+          <div class="kpi-box kpi-approved">
+            <span class="kpi-label">Disetujui (Approved)</span>
+            <span class="kpi-value" id="kpi-approved">0</span>
+          </div>
+          <div class="kpi-box kpi-rejected">
+            <span class="kpi-label">Ditolak / Revisi</span>
+            <span class="kpi-value" id="kpi-rejected">0</span>
+          </div>
+        </div>
+
+        <!-- TOOLBAR HR: IDENTITAS REVIEWER, FILTER STATUS & SYNC AJAX JSON -->
+        <div class="hr-toolbar">
+          <div class="hr-toolbar-group">
+            <div>
+              <label for="hr-reviewer-name" style="font-size: 0.8rem;">Nama HR Verifikator</label>
+              <input type="text" id="hr-reviewer-name" class="readonly-field" readonly style="padding: 8px 10px; font-size: 0.86rem; min-width: 220px;">
+            </div>
+            <div>
+              <label for="filter-status-hr" style="font-size: 0.8rem;">Filter Status Pengajuan</label>
+              <select id="filter-status-hr" style="padding: 8px 10px; font-size: 0.86rem; min-width: 185px;">
+                <option value="all">Semua Status</option>
+                <option value="pending">Pending HR Review</option>
+                <option value="approved">Approved by HR</option>
+                <option value="rejected">Rejected / Revisi</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="btn-sync-hr-json" class="btn-secondary">
+            Sinkronkan Data JSON Server (cache: false)
+          </button>
+        </div>
+
+        <div id="hr-loading-box" class="status-banner status-loading"></div>
+        <div id="hr-cache-log" class="status-banner" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-family: monospace; font-size: 0.8rem;"></div>
+        <div id="hr-feedback-box" class="status-banner"></div>
+
+        <!-- DAFTAR PENGAJUAN ASSESSMENT MASUK -->
+        <div id="hr-submissions-list" style="margin-top: 16px;"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    $('#jquery-version-badge').text('jQuery v' + $.fn.jquery);
+
+    var STORAGE_KEYS = {
+      SESSION: 'ld_portal_active_session_v1',
+      SUBMISSIONS: 'ld_portal_submissions_v1'
+    };
+
+    // Daftar akun terdaftar untuk simulasi autentikasi Karyawan & HR
+    var ACCOUNTS = {
+      'raka.pratama@corp.id': {
+        email: 'raka.pratama@corp.id',
+        password: 'emp2026',
+        role: 'employee',
+        name: 'Raka Pratama',
+        nik: 'EMP-2041',
+        department: 'Web Engineering'
+      },
+      'siti.rahmawati@corp.id': {
+        email: 'siti.rahmawati@corp.id',
+        password: 'emp2026',
+        role: 'employee',
+        name: 'Siti Rahmawati',
+        nik: 'EMP-1988',
+        department: 'Frontend Squad'
+      },
+      'nadia.kusuma@corp.id': {
+        email: 'nadia.kusuma@corp.id',
+        password: 'hr2026',
+        role: 'hr',
+        name: 'Nadia Kusuma',
+        nik: 'HR-0104',
+        department: 'HR L&D Specialist'
+      }
+    };
+
+    var activeUser = null;
+    var submissionsStore = [];
+    var uploadedCertDataUrl = '';
+
+    // =========================================================================
+    // 1. STATE PERSISTENCE (SESSION STORAGE)
+    // =========================================================================
+    function loadSubmissionsStore() {
+      var saved = sessionStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+      if (saved) {
+        try {
+          submissionsStore = JSON.parse(saved);
+          return;
+        } catch (e) {
+          submissionsStore = [];
+        }
+      }
+
+      submissionsStore = [
+        {
+          id: 'ASM-2026-102',
+          ownerEmail: 'siti.rahmawati@corp.id',
+          namaKaryawan: 'Siti Rahmawati',
+          nikDivisi: 'EMP-1988 — Frontend Squad',
+          judulKursus: 'jQuery 2.x & AJAX Interactive Web Development (ZENVA)',
+          instrukturPlatform: 'ZENVA — Pablo Farias Navarro',
+          detailEvidence: 'Sertifikat & Mini-Project Web Terlampir',
+          urlSertifikat: 'https://academy.zenva.com/certificate/sample-102',
+          urlGithub: 'https://github.com/siti-dev/jquery2-ajax-workshop',
+          certImageUrl: 'https://placehold.co/640x420/eff6ff/1e40af?text=Certificate+of+Completion+-+Siti+Rahmawati',
+          certFileName: 'certificate-zenva-siti.png',
+          daftarPoin: [
+            'Implementasi DOM Traversing (.closest, .find) pada daftar item dinamis',
+            'Form kondisional multi-step menggunakan event change pada select dan checkbox',
+            'Pengambilan data JSON dengan $.ajax({ cache: false })'
+          ],
+          infoReimbursement: 'Diajukan: Rp 350.000 (Invoice: INV-ZENVA-102)',
+          infoSharing: 'Bersedia: Demo Live jQuery 2.x di Tech Talk Jumat',
+          waktuSubmit: '14/12/2026, 09.15 WIB',
+          status: 'pending',
+          hrNote: ''
+        },
+        {
+          id: 'ASM-2026-101',
+          ownerEmail: 'andika.wijaya@corp.id',
+          namaKaryawan: 'Andika Wijaya',
+          nikDivisi: 'EMP-1742 — Core Web Team',
+          judulKursus: 'jQuery 2.x & AJAX Interactive Web Development (ZENVA)',
+          instrukturPlatform: 'ZENVA — Pablo Farias Navarro',
+          detailEvidence: 'Sertifikat & Mini-Project Web Terlampir',
+          urlSertifikat: 'https://academy.zenva.com/certificate/sample-101',
+          urlGithub: 'https://github.com/andika-w/jquery-dom-ajax-demo',
+          certImageUrl: 'https://placehold.co/640x420/dcfce7/166534?text=Certificate+Approved+-+Andika+Wijaya',
+          certFileName: 'sertifikat-andika-wijaya.jpg',
+          daftarPoin: [
+            'Manipulasi elemen HTML dinamis (.append, .remove) tanpa reload',
+            'Validasi form interaktif dan pengiriman payload via $form.serialize()'
+          ],
+          infoReimbursement: 'Tidak diajukan',
+          infoSharing: 'Tidak dijadwalkan',
+          waktuSubmit: '13/12/2026, 16.40 WIB',
+          status: 'approved',
+          hrNote: 'Disetujui oleh Nadia Kusuma (HR L&D Specialist) — Seluruh link repository, sertifikat, dan bukti praktik AJAX telah diverifikasi.'
+        },
+        {
+          id: 'ASM-2026-100',
+          ownerEmail: 'bagas.setiawan@corp.id',
+          namaKaryawan: 'Bagas Setiawan',
+          nikDivisi: 'EMP-2105 — Digital Operations',
+          judulKursus: 'jQuery 2.x & AJAX Interactive Web Development (ZENVA)',
+          instrukturPlatform: 'ZENVA — Pablo Farias Navarro',
+          detailEvidence: 'Sertifikat & Mini-Project Web Terlampir',
+          urlSertifikat: 'https://academy.zenva.com/certificate/sample-100',
+          urlGithub: 'https://github.com/bagas-ops/latihan-dasar',
+          certImageUrl: 'https://placehold.co/640x420/fee2e2/991b1b?text=Certificate+Needs+Revision+-+Bagas+Setiawan',
+          certFileName: 'bukti-sertifikat-bagas.png',
+          daftarPoin: [
+            'Selektor CSS dasar dan efek hide/show sederhana'
+          ],
+          infoReimbursement: 'Diajukan: Rp 350.000 (Invoice: INV-ZENVA-100)',
+          infoSharing: 'Tidak dijadwalkan',
+          waktuSubmit: '12/12/2026, 14.10 WIB',
+          status: 'rejected',
+          hrNote: 'Ditolak oleh Nadia Kusuma (HR L&D Specialist) — Repository GitHub belum memuat implementasi AJAX JSON (cache: false) dan form kondisional sesuai silabus. Harap lengkapi lalu ajukan ulang.'
+        }
+      ];
+
+      saveSubmissionsStore();
+    }
+
+    function saveSubmissionsStore() {
+      try {
+        sessionStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(submissionsStore));
+      } catch (e) {
+        // Fallback jika kuota storage penuh akibat ukuran gambar besar
+      }
+    }
+
+    // =========================================================================
+    // 2. AUTHENTICATION & ROLE-BASED ACCESS CONTROL (LOGIN & LOGOUT)
+    // =========================================================================
+    function selectLoginRole(role) {
+      $('#login-role').val(role);
+      $('.role-option').removeClass('selected');
+      $('.role-option[data-role="' + role + '"]').addClass('selected');
+    }
+
+    $('.role-option').on('click', function() {
+      selectLoginRole($(this).data('role'));
+    });
+
+    $('.btn-quick-fill').on('click', function() {
+      var $btn = $(this);
+      selectLoginRole($btn.data('role'));
+      $('#login-email').val($btn.data('email'));
+      $('#login-password').val($btn.data('pass'));
+      $('#auth-error-box').fadeOut(150);
+    });
+
+    $('#login-form').on('submit', function(event) {
+      event.preventDefault();
+
+      var selectedRole = $('#login-role').val();
+      var email = $.trim($('#login-email').val()).toLowerCase();
+      var password = $('#login-password').val();
+      var $errorBox = $('#auth-error-box');
+      var $loadingBox = $('#auth-loading-box');
+
+      $errorBox.hide();
+
+      if (!email || !password) {
+        $errorBox.text('Harap masukkan email perusahaan dan kata sandi Anda.').fadeIn(200);
+        return;
+      }
+
+      var account = ACCOUNTS[email];
+      if (!account || account.password !== password) {
+        $errorBox.text('Email atau kata sandi tidak sesuai. Silakan gunakan akun simulasi di bawah atau periksa kembali kredensial Anda.').fadeIn(200);
+        return;
+      }
+
+      if (account.role !== selectedRole) {
+        var expectedLabel = account.role === 'hr' ? 'HR Reviewer' : 'Karyawan';
+        $errorBox.text('Akun ini terdaftar sebagai ' + expectedLabel + '. Silakan pilih peran akses yang sesuai.').fadeIn(200);
+        return;
+      }
+
+      $('#btn-login-submit').prop('disabled', true);
+      $loadingBox.fadeIn(180);
+
+      $.ajax({
+        url: 'https://jsonplaceholder.typicode.com/posts',
+        method: 'POST',
+        dataType: 'json',
+        cache: false,
+        data: {
+          email: account.email,
+          role: account.role,
+          timestamp: new Date().toISOString()
+        },
+        success: function() {
+          $loadingBox.fadeOut(150, function() {
+            activeUser = account;
+            sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(account));
+            $('#btn-login-submit').prop('disabled', false);
+            enterWorkspace(account);
+          });
+        },
+        error: function() {
+          $loadingBox.hide();
+          activeUser = account;
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(account));
+          $('#btn-login-submit').prop('disabled', false);
+          enterWorkspace(account);
+        }
+      });
+    });
+
+    function enterWorkspace(user) {
+      $('#session-user-name').text(user.name);
+      $('#session-user-meta').text('(' + user.nik + ' — ' + user.department + ')');
+
+      if (user.role === 'employee') {
+        $('#session-role-badge')
+          .removeClass('role-hr')
+          .addClass('role-employee')
+          .text('Peran: Karyawan');
+
+        $('#nama-karyawan').val(user.name);
+        $('#nik-divisi').val(user.nik + ' — ' + user.department);
+
+        $('#hr-workspace').hide();
+        $('#employee-workspace').show();
+        renderEmployeeHistory();
+      } else {
+        $('#session-role-badge')
+          .removeClass('role-employee')
+          .addClass('role-hr')
+          .text('Peran: HR Reviewer');
+
+        $('#hr-reviewer-name').val(user.name + ' (' + user.department + ')');
+
+        $('#employee-workspace').hide();
+        $('#hr-workspace').show();
+        renderAllHrSubmissions();
+      }
+
+      $('#auth-view').fadeOut(200, function() {
+        $('#workspace-view').fadeIn(250);
+      });
+    }
+
+    $('#btn-logout').on('click', function() {
+      activeUser = null;
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      $('#form-error-box, #submit-success-box, #hr-feedback-box, #hr-cache-log').hide();
+
+      $('#workspace-view').fadeOut(200, function() {
+        $('#auth-view').fadeIn(250);
+      });
+    });
+
+    // =========================================================================
+    // 3. FORM KONDISIONAL & UPLOAD SERTIFIKAT (KARYAWAN)
+    // =========================================================================
+    $('#jenis-evidence').on('change', function() {
+      var kategori = $(this).val();
+      $('#panel-project, #panel-kantor, #panel-ujian').slideUp(220);
+
+      if (kategori === 'sertifikat_project') {
+        $('#panel-project').slideDown(260);
+      } else if (kategori === 'implementasi_kantor') {
+        $('#panel-kantor').slideDown(260);
+      } else if (kategori === 'ujian_sertifikasi') {
+        $('#panel-ujian').slideDown(260);
+      }
+    });
+
+    $('#cb-reimbursement').on('change', function() {
+      if ($(this).is(':checked')) {
+        $('#panel-reimbursement').slideDown(250);
+      } else {
+        $('#panel-reimbursement').slideUp(200);
+      }
+    });
+
+    $('#cb-sharing-session').on('change', function() {
+      if ($(this).is(':checked')) {
+        $('#panel-sharing').fadeIn(250);
+      } else {
+        $('#panel-sharing').fadeOut(200);
+      }
+    });
+
+    $('#file-sertifikat').on('change', function() {
+      var file = this.files && this.files[0];
+      var $errorBox = $('#form-error-box');
+
+      if (!file) {
+        uploadedCertDataUrl = '';
+        $('#cert-preview-wrapper').slideUp(180);
+        return;
+      }
+
+      if (!file.type.match('image.*')) {
+        $errorBox.text('Format file tidak valid. Harap unggah gambar sertifikat (PNG, JPG, atau WebP).').fadeIn(200);
+        $(this).val('');
+        uploadedCertDataUrl = '';
+        $('#cert-preview-wrapper').hide();
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        $errorBox.text('Ukuran gambar sertifikat maksimal 3 MB.').fadeIn(200);
+        $(this).val('');
+        uploadedCertDataUrl = '';
+        $('#cert-preview-wrapper').hide();
+        return;
+      }
+
+      $errorBox.fadeOut(150);
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedCertDataUrl = e.target.result;
+        var fileSizeKb = Math.round(file.size / 1024);
+
+        $('#cert-preview-img').attr('src', uploadedCertDataUrl);
+        $('#cert-preview-link').attr('href', uploadedCertDataUrl);
+        $('#cert-file-name').text(file.name);
+        $('#cert-file-meta').text('Ukuran: ' + fileSizeKb + ' KB • Siap dilampirkan ke HR');
+        $('#cert-preview-wrapper').slideDown(220);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('#btn-remove-cert-img').on('click', function() {
+      $('#file-sertifikat').val('');
+      uploadedCertDataUrl = '';
+      $('#cert-preview-wrapper').slideUp(180);
+    });
+
+    // =========================================================================
+    // 4. DOM MANIPULATION & TRAVERSING (POIN BUKTI KOMPETENSI)
+    // =========================================================================
+    function updateJumlahPoin() {
+      var totalPoin = $('#daftar-poin-container').find('.deliverable-item').length;
+      $('#jumlah-poin-badge').text(totalPoin);
+    }
+
+    $('#btn-tambah-poin').on('click', function() {
+      var nomor = $('#daftar-poin-container').find('.deliverable-item').length + 1;
+      var $itemBaru = $(
+        '<div class="deliverable-item" style="display:none;">' +
+          '<input type="text" name="poin_bukti[]" placeholder="Poin kompetensi / fitur ke-' + nomor + '">' +
+          '<button type="button" class="btn-danger btn-hapus-poin" title="Hapus poin ini">Hapus</button>' +
+        '</div>'
+      );
+
+      $('#daftar-poin-container').append($itemBaru);
+      $itemBaru.slideDown(200);
+      updateJumlahPoin();
+    });
+
+    $('#daftar-poin-container').on('click', '.btn-hapus-poin', function() {
+      var $container = $('#daftar-poin-container');
+      if ($container.find('.deliverable-item').length <= 1) {
+        $('#form-error-box')
+          .text('Minimal harus mencantumkan 1 poin bukti kompetensi yang dipraktikkan.')
+          .fadeIn(200);
+        return;
+      }
+
+      $('#form-error-box').fadeOut(150);
+      $(this).closest('.deliverable-item').fadeOut(180, function() {
+        $(this).remove();
+        updateJumlahPoin();
+      });
+    });
+
+    // =========================================================================
+    // 5. AJAX FORM SUBMISSION KARYAWAN (POST) & RIWAYAT PENGAJUAN PRIBADI
+    // =========================================================================
+    $('#assessment-form').on('submit', function(event) {
+      event.preventDefault();
+      if (!activeUser || activeUser.role !== 'employee') return;
+
+      var $form = $(this);
+      var $errorBox = $('#form-error-box');
+      var $loadingBox = $('#submit-loading-box');
+      var $successBox = $('#submit-success-box');
+
+      $errorBox.hide();
+      $successBox.hide();
+
+      var namaKaryawan = $.trim($('#nama-karyawan').val());
+      var nikDivisi = $.trim($('#nik-divisi').val());
+      var judulKursus = $.trim($('#judul-kursus').val());
+      var instrukturPlatform = $.trim($('#instruktur-platform').val());
+      var jenisEvidence = $('#jenis-evidence').val();
+
+      if (!judulKursus || !instrukturPlatform) {
+        $errorBox.text('Mohon lengkapi Judul Kursus dan Platform / Instruktur.').fadeIn(200);
+        return;
+      }
+
+      var detailEvidence = '';
+      var urlSertifikat = '';
+      var urlGithub = '';
+      var certImageUrl = '';
+      var certFileName = '';
+
+      if (jenisEvidence === 'sertifikat_project') {
+        urlSertifikat = $.trim($('#url-sertifikat').val());
+        urlGithub = $.trim($('#url-github').val());
+        var certFile = $('#file-sertifikat')[0].files && $('#file-sertifikat')[0].files[0];
+
+        if (!urlSertifikat || !urlGithub) {
+          $errorBox.text('Mohon isi Link Sertifikat dan Link Repository GitHub / Demo.').fadeIn(200);
+          return;
+        }
+        if (!certFile || !uploadedCertDataUrl) {
+          $errorBox.text('Mohon unggah gambar bukti sertifikat (PNG/JPG/WebP) terlebih dahulu.').fadeIn(200);
+          return;
+        }
+
+        certImageUrl = uploadedCertDataUrl;
+        certFileName = certFile.name;
+        detailEvidence = 'Sertifikat & Mini-Project Web Terlampir';
+      } else if (jenisEvidence === 'implementasi_kantor') {
+        var namaSistem = $.trim($('#nama-sistem').val());
+        var techLead = $.trim($('#nama-reviewer-teknis').val());
+        if (!namaSistem || !techLead) {
+          $errorBox.text('Mohon isi Nama Modul Kantor dan Nama Tech Lead.').fadeIn(200);
+          return;
+        }
+        detailEvidence = 'Proyek Internal: ' + namaSistem + ' (Reviewer Teknis: ' + techLead + ')';
+      } else if (jenisEvidence === 'ujian_sertifikasi') {
+        var idKredensial = $.trim($('#id-kredensial').val());
+        var skorAkhir = $.trim($('#skor-akhir').val());
+        if (!idKredensial || !skorAkhir) {
+          $errorBox.text('Mohon isi ID Kredensial dan Skor Akhir kelulusan.').fadeIn(200);
+          return;
+        }
+        detailEvidence = 'ID Kredensial: ' + idKredensial + ' (Skor: ' + skorAkhir + '%)';
+      }
+
+      var infoReimbursement = 'Tidak diajukan';
+      if ($('#cb-reimbursement').is(':checked')) {
+        var nominal = $.trim($('#nominal-biaya').val());
+        var noInvoice = $.trim($('#nomor-invoice').val());
+        if (!nominal || !noInvoice) {
+          $errorBox.text('Mohon lengkapi Nominal Biaya dan Nomor Invoice untuk klaim reimbursement.').fadeIn(200);
+          return;
+        }
+        infoReimbursement = 'Diajukan: Rp ' + Number(nominal).toLocaleString('id-ID') + ' (Invoice: ' + noInvoice + ')';
+      }
+
+      var infoSharing = 'Tidak dijadwalkan';
+      if ($('#cb-sharing-session').is(':checked')) {
+        var topik = $.trim($('#topik-sharing').val());
+        if (!topik) {
+          $errorBox.text('Mohon isi Usulan Topik Sharing Session.').fadeIn(200);
+          return;
+        }
+        infoSharing = 'Bersedia: ' + topik;
+      }
+
+      var daftarPoin = [];
+      $('#daftar-poin-container').find('input[name="poin_bukti[]"]').each(function() {
+        var val = $.trim($(this).val());
+        if (val) daftarPoin.push(val);
+      });
+
+      var serializedPayload = $form.serialize();
+
+      $loadingBox.fadeIn(200);
+      $('#btn-submit-assessment').prop('disabled', true);
+
+      $.ajax({
+        url: 'https://jsonplaceholder.typicode.com/posts',
+        method: 'POST',
+        data: serializedPayload,
+        dataType: 'json',
+        cache: false,
+        success: function(response) {
+          $loadingBox.fadeOut(150, function() {
+            var nextNumber = 100 + submissionsStore.length + 1;
+            var tiketId = 'ASM-2026-' + nextNumber;
+            var waktuSubmit = new Date().toLocaleString('id-ID');
+
+            var newSubmissionObj = {
+              id: tiketId,
+              ownerEmail: activeUser.email,
+              namaKaryawan: namaKaryawan,
+              nikDivisi: nikDivisi,
+              judulKursus: judulKursus,
+              instrukturPlatform: instrukturPlatform,
+              detailEvidence: detailEvidence,
+              urlSertifikat: urlSertifikat,
+              urlGithub: urlGithub,
+              certImageUrl: certImageUrl,
+              certFileName: certFileName,
+              daftarPoin: daftarPoin,
+              infoReimbursement: infoReimbursement,
+              infoSharing: infoSharing,
+              waktuSubmit: waktuSubmit,
+              status: 'pending',
+              hrNote: ''
+            };
+
+            submissionsStore.unshift(newSubmissionObj);
+            saveSubmissionsStore();
+            renderEmployeeHistory();
+
+            var responsePreview = $.extend({}, response, {
+              ticket_id: tiketId,
+              file_sertifikat: certFileName || 'Tidak ada lampiran gambar'
+            });
+
+            var notifHtml =
+              '<strong>Assessment Berhasil Dikirim ke HR!</strong>' +
+              '<p style="margin: 6px 0;">Nomor Tiket: <strong>' + tiketId + '</strong>. Status saat ini: <strong>Pending HR Review</strong>. Silakan keluar dan masuk menggunakan akun HR Reviewer untuk memverifikasi pengajuan ini.</p>' +
+              '<details style="font-size:0.84rem; cursor:pointer;">' +
+                '<summary>Lihat Respons JSON Server (AJAX POST)</summary>' +
+                '<pre class="json-output">' + escapeHtml(JSON.stringify(responsePreview, null, 2)) + '</pre>' +
+              '</details>';
+
+            $successBox.html(notifHtml).slideDown(280);
+            $('#btn-submit-assessment').prop('disabled', false);
+          });
+        },
+        error: function(jqXHR, textStatus) {
+          $loadingBox.hide();
+          $errorBox
+            .text('Gagal mengirim assessment melalui AJAX (' + textStatus + '). Silakan coba lagi.')
+            .fadeIn(200);
+          $('#btn-submit-assessment').prop('disabled', false);
+        }
+      });
+    });
+
+    $('#btn-reset-form').on('click', function() {
+      $('#assessment-form')[0].reset();
+      if (activeUser) {
+        $('#nama-karyawan').val(activeUser.name);
+        $('#nik-divisi').val(activeUser.nik + ' — ' + activeUser.department);
+      }
+      uploadedCertDataUrl = '';
+      $('#cert-preview-wrapper').slideUp(180);
+      $('#jenis-evidence').trigger('change');
+      $('#panel-reimbursement, #panel-sharing').slideUp(200);
+      $('#form-error-box, #submit-success-box, #submit-loading-box').fadeOut(200);
+    });
+
+    function renderEmployeeHistory() {
+      if (!activeUser) return;
+      var $list = $('#employee-history-list');
+      $list.empty();
+
+      var myItems = $.grep(submissionsStore, function(item) {
+        return item.ownerEmail === activeUser.email;
+      });
+
+      $('#my-submissions-count').text(myItems.length + ' pengajuan');
+
+      if (myItems.length === 0) {
+        $list.html(
+          '<div style="padding: 18px; text-align: center; color: var(--text-muted); background: #f8fafc; border: 1px dashed var(--border-color); border-radius: var(--radius-md); font-size: 0.9rem;">' +
+            'Belum ada pengajuan assessment atas nama <strong>' + escapeHtml(activeUser.name) + '</strong>. Silakan lengkapi formulir di atas untuk mengajukan.' +
+          '</div>'
+        );
+        return;
+      }
+
+      $.each(myItems, function(idx, item) {
+        var statusClass = 'status-border-' + item.status;
+        var pillClass = 'pill-' + item.status;
+        var statusText = item.status === 'pending'
+          ? 'Pending HR Review'
+          : (item.status === 'approved' ? 'Approved by HR' : 'Rejected / Revisi');
+
+        var noteHtml = item.hrNote
+          ? '<div class="hr-decision-log"><strong>Catatan HR:</strong> ' + escapeHtml(item.hrNote) + '</div>'
+          : '<div style="margin-top:8px; font-size:0.83rem; color:var(--text-muted);">Menunggu pemeriksaan dokumen oleh tim HR L&amp;D.</div>';
+
+        var cardHtml =
+          '<div class="submission-card ' + statusClass + '">' +
+            '<div class="sub-top">' +
+              '<div>' +
+                '<h3 class="sub-title">' + escapeHtml(item.judulKursus) + '</h3>' +
+                '<div class="sub-meta">Tiket: <code>' + escapeHtml(item.id) + '</code> &bull; Dikirim: ' + escapeHtml(item.waktuSubmit) + '</div>' +
+              '</div>' +
+              '<span class="status-pill ' + pillClass + '">' + statusText + '</span>' +
+            '</div>' +
+            '<div class="sub-details">' +
+              '<div><strong>Bukti:</strong> ' + escapeHtml(item.detailEvidence) + '</div>' +
+              noteHtml +
+            '</div>' +
+          '</div>';
+
+        $list.append(cardHtml);
+      });
+    }
+
+    // =========================================================================
+    // 6. DASHBOARD HR: RENDER KARTU, AJAX GET JSON (cache: false), & APPROVAL
+    // =========================================================================
+    function renderAllHrSubmissions() {
+      var $list = $('#hr-submissions-list');
+      $list.empty();
+
+      $.each(submissionsStore, function(index, item) {
+        renderSubmissionCard(item, false);
+      });
+
+      recalculateHrKpi();
+      $('#filter-status-hr').trigger('change');
+    }
+
+    function renderSubmissionCard(item, prepend) {
+      var statusClass = 'status-border-' + item.status;
+      var pillClass = 'pill-' + item.status;
+      var statusText = item.status === 'pending'
+        ? 'Pending HR Review'
+        : (item.status === 'approved' ? 'Approved by HR' : 'Rejected / Revisi');
+
+      var poinListHtml = '';
+      $.each(item.daftarPoin, function(idx, poin) {
+        poinListHtml += '<li>' + escapeHtml(poin) + '</li>';
+      });
+
+      var decisionLogHtml = '';
+      if (item.hrNote) {
+        decisionLogHtml =
+          '<div class="hr-decision-log">' +
+            '<strong>Keputusan HR:</strong> ' + escapeHtml(item.hrNote) +
+          '</div>';
+      }
+
+      var actionBoxHtml = '';
+      if (item.status === 'pending') {
+        actionBoxHtml =
+          '<div class="hr-action-box">' +
+            '<label style="font-size:0.82rem; margin-bottom:6px;">Catatan Verifikasi HR (Opsional untuk Approve, Wajib untuk Reject):</label>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              '<input type="text" class="hr-note-input" placeholder="Tuliskan catatan verifikasi..." style="flex:1; min-width:220px; padding:8px 10px; font-size:0.86rem;">' +
+              '<button type="button" class="btn-success btn-hr-decision" data-decision="approved">Approve Assessment</button>' +
+              '<button type="button" class="btn-danger btn-hr-decision" data-decision="rejected">Reject / Minta Revisi</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var evidenceLinksHtml = '<div><strong>Bukti Utama:</strong> ' + escapeHtml(item.detailEvidence) + '</div>';
+      if (item.urlSertifikat || item.urlGithub) {
+        evidenceLinksHtml =
+          '<div><strong>Link Sertifikat:</strong> <a class="evidence-link" href="' + escapeHtml(item.urlSertifikat) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.urlSertifikat) + '</a></div>' +
+          '<div><strong>Link Repository / Demo:</strong> <a class="evidence-link" href="' + escapeHtml(item.urlGithub) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.urlGithub) + '</a></div>';
+      }
+
+      var certImageBoxHtml = '';
+      if (item.certImageUrl) {
+        var labelFile = item.certFileName ? escapeHtml(item.certFileName) : 'Gambar Sertifikat Terlampir';
+        certImageBoxHtml =
+          '<div class="hr-cert-evidence-box">' +
+            '<img src="' + escapeHtml(item.certImageUrl) + '" alt="Gambar Sertifikat ' + escapeHtml(item.namaKaryawan) + '" onerror="this.onerror=null;this.src=\'https://placehold.co/360x230/e2e8f0/1e293b?text=Sertifikat+Kursus\';">' +
+            '<div>' +
+              '<div style="font-weight:700; color:var(--text-main);">Lampiran Gambar Sertifikat</div>' +
+              '<div style="font-size:0.82rem; color:var(--text-muted); margin:2px 0 6px 0;">File: ' + labelFile + '</div>' +
+              '<a class="evidence-link" href="' + escapeHtml(item.certImageUrl) + '" target="_blank" rel="noopener noreferrer">Buka Gambar Sertifikat (Tab Baru) &rarr;</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var cardHtml =
+        '<div class="submission-card ' + statusClass + '" data-status="' + item.status + '" data-id="' + escapeHtml(item.id) + '" style="display:none;">' +
+          '<div class="sub-top">' +
+            '<div>' +
+              '<h3 class="sub-title">' + escapeHtml(item.judulKursus) + '</h3>' +
+              '<div class="sub-meta">' +
+                '<strong>' + escapeHtml(item.namaKaryawan) + '</strong> (' + escapeHtml(item.nikDivisi) + ') &bull; Tiket: <code>' + escapeHtml(item.id) + '</code> &bull; Dikirim: ' + escapeHtml(item.waktuSubmit) +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span class="status-pill ' + pillClass + '">' + statusText + '</span>' +
+              '<button type="button" class="btn-outline btn-toggle-detail" style="padding:5px 10px; font-size:0.8rem;">Detail Bukti</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="sub-details">' +
+            '<div><strong>Platform / Instruktur:</strong> ' + escapeHtml(item.instrukturPlatform) + '</div>' +
+            evidenceLinksHtml +
+            '<div><strong>Klaim Reimbursement:</strong> ' + escapeHtml(item.infoReimbursement) + ' | <strong>Sharing Session:</strong> ' + escapeHtml(item.infoSharing) + '</div>' +
+            certImageBoxHtml +
+            '<div style="margin-top:8px;"><strong>Kompetensi yang Dipraktikkan:</strong></div>' +
+            '<ul class="detail-list">' + poinListHtml + '</ul>' +
+            decisionLogHtml +
+            actionBoxHtml +
+          '</div>' +
+        '</div>';
+
+      var $card = $(cardHtml);
+      if (prepend) {
+        $('#hr-submissions-list').prepend($card);
+      } else {
+        $('#hr-submissions-list').append($card);
+      }
+      $card.fadeIn(220);
+    }
+
+    function recalculateHrKpi() {
+      var total = submissionsStore.length;
+      var pending = 0;
+      var approved = 0;
+      var rejected = 0;
+
+      $.each(submissionsStore, function(idx, item) {
+        if (item.status === 'pending') pending++;
+        else if (item.status === 'approved') approved++;
+        else if (item.status === 'rejected') rejected++;
+      });
+
+      $('#kpi-total').text(total);
+      $('#kpi-pending').text(pending);
+      $('#kpi-approved').text(approved);
+      $('#kpi-rejected').text(rejected);
+    }
+
+    // =========================================================================
+    // 7. SINKRONISASI DATA JSON SERVER (AJAX GET DENGAN CACHE: FALSE)
+    // =========================================================================
+    $('#btn-sync-hr-json').on('click', function() {
+      var $btn = $(this);
+      var $loading = $('#hr-loading-box');
+      var $feedback = $('#hr-feedback-box');
+      var $cacheLog = $('#hr-cache-log');
+
+      $btn.prop('disabled', true);
+      $feedback.hide();
+      $loading.text('Mengambil data pengajuan terbaru dari server JSON (cache: false)...').fadeIn(200);
+
+      $.ajax({
+        url: 'https://jsonplaceholder.typicode.com/users?_limit=2',
+        method: 'GET',
+        dataType: 'json',
+        cache: false,
+        beforeSend: function(jqXHR, settings) {
+          $cacheLog
+            .text('[AJAX Anti-Cache Active] GET ' + settings.url)
+            .fadeIn(200);
+        },
+        success: function(users) {
+          $loading.fadeOut(150, function() {
+            var syncedCount = 0;
+
+            $.each(users, function(idx, user) {
+              var remoteId = 'ASM-2026-EXT-' + user.id;
+              var exists = $.grep(submissionsStore, function(s) {
+                return s.id === remoteId;
+              }).length > 0;
+
+              if (!exists) {
+                var syncedItem = {
+                  id: remoteId,
+                  ownerEmail: user.email.toLowerCase(),
+                  namaKaryawan: user.name,
+                  nikDivisi: 'EXT-' + (300 + user.id) + ' — ' + user.company.name,
+                  judulKursus: 'jQuery 2.x & AJAX Interactive Web Development (ZENVA)',
+                  instrukturPlatform: 'ZENVA — Pablo Farias Navarro',
+                  detailEvidence: 'Sertifikat & Mini-Project Web Terlampir',
+                  urlSertifikat: 'https://academy.zenva.com/certificate/' + user.username.toLowerCase(),
+                  urlGithub: 'https://github.com/' + user.username.toLowerCase() + '/jquery2-evidence',
+                  certImageUrl: 'https://placehold.co/640x420/e0e7ff/1e3a8a?text=Synced+Certificate+-+' + encodeURIComponent(user.name),
+                  certFileName: 'cert-' + user.username.toLowerCase() + '.png',
+                  daftarPoin: [
+                    'DOM Manipulation & Event Delegation pada komponen dinamis',
+                    'Integrasi REST API JSON dengan $.ajax({ cache: false })'
+                  ],
+                  infoReimbursement: 'Tidak diajukan',
+                  infoSharing: 'Bersedia: Sharing Session Internal',
+                  waktuSubmit: new Date().toLocaleString('id-ID'),
+                  status: 'pending',
+                  hrNote: ''
+                };
+
+                submissionsStore.unshift(syncedItem);
+                renderSubmissionCard(syncedItem, true);
+                syncedCount++;
+              }
+            });
+
+            saveSubmissionsStore();
+            recalculateHrKpi();
+            $('#filter-status-hr').trigger('change');
+
+            var msg = syncedCount > 0
+              ? 'Berhasil menyinkronkan ' + syncedCount + ' pengajuan baru dari server JSON tanpa cache.'
+              : 'Data server sudah sinkron (tidak ada pengajuan eksternal baru).';
+
+            $feedback
+              .removeClass('status-error')
+              .addClass('status-success')
+              .text(msg)
+              .fadeIn(250);
+
+            $btn.prop('disabled', false);
+          });
+        },
+        error: function(jqXHR, textStatus) {
+          $loading.hide();
+          $feedback
+            .removeClass('status-success')
+            .addClass('status-error')
+            .text('Gagal menyinkronkan data JSON dari server (' + textStatus + ').')
+            .fadeIn(250);
+          $btn.prop('disabled', false);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 8. FILTER STATUS, TOGGLE DETAIL & APPROVAL HR (AJAX PUT)
+    // =========================================================================
+    $('#filter-status-hr').on('change', function() {
+      var selectedStatus = $(this).val();
+      var $cards = $('#hr-submissions-list').find('.submission-card');
+
+      $cards.each(function() {
+        var $card = $(this);
+        var cardStatus = $card.attr('data-status');
+
+        if (selectedStatus === 'all' || cardStatus === selectedStatus) {
+          $card.slideDown(200);
+        } else {
+          $card.slideUp(200);
+        }
+      });
+    });
+
+    $('#hr-submissions-list').on('click', '.btn-toggle-detail', function() {
+      $(this).closest('.submission-card').find('.sub-details').slideToggle(220);
+    });
+
+    $('#hr-submissions-list').on('click', '.btn-hr-decision', function() {
+      var $btn = $(this);
+      var decision = $btn.data('decision');
+      var $card = $btn.closest('.submission-card');
+      var ticketId = $card.attr('data-id');
+      var $actionBox = $btn.closest('.hr-action-box');
+      var hrNoteInput = $.trim($actionBox.find('.hr-note-input').val());
+      var reviewerName = $.trim($('#hr-reviewer-name').val()) || 'HR Reviewer';
+      var $feedback = $('#hr-feedback-box');
+
+      if (decision === 'rejected' && !hrNoteInput) {
+        $feedback
+          .removeClass('status-success')
+          .addClass('status-error')
+          .text('Harap isi alasan penolakan / catatan revisi sebelum menekan tombol Reject pada tiket ' + ticketId + '.')
+          .fadeIn(200);
+        $actionBox.find('.hr-note-input').focus();
+        return;
+      }
+
+      var finalNote = decision === 'approved'
+        ? 'Disetujui oleh ' + reviewerName + (hrNoteInput ? ' — ' + hrNoteInput : ' — Bukti kompetensi dan sertifikat valid.')
+        : 'Ditolak oleh ' + reviewerName + ' — ' + hrNoteInput;
+
+      $actionBox.find('button').prop('disabled', true);
+      $feedback.hide();
+
+      $.ajax({
+        url: 'https://jsonplaceholder.typicode.com/posts/1',
+        method: 'PUT',
+        dataType: 'json',
+        cache: false,
+        data: {
+          ticket_id: ticketId,
+          status: decision,
+          reviewer: reviewerName,
+          note: finalNote
+        },
+        success: function() {
+          $.each(submissionsStore, function(idx, item) {
+            if (item.id === ticketId) {
+              item.status = decision;
+              item.hrNote = finalNote;
+            }
+          });
+          saveSubmissionsStore();
+
+          $card
+            .removeClass('status-border-pending status-border-approved status-border-rejected')
+            .addClass('status-border-' + decision)
+            .attr('data-status', decision);
+
+          var $pill = $card.find('.status-pill');
+          $pill
+            .removeClass('pill-pending pill-approved pill-rejected')
+            .addClass('pill-' + decision)
+            .text(decision === 'approved' ? 'Approved by HR' : 'Rejected / Revisi');
+
+          var logHtml =
+            '<div class="hr-decision-log" style="display:none;">' +
+              '<strong>Keputusan HR:</strong> ' + escapeHtml(finalNote) +
+            '</div>';
+
+          $actionBox.fadeOut(180, function() {
+            var $logEl = $(logHtml);
+            $(this).replaceWith($logEl);
+            $logEl.fadeIn(220);
+
+            recalculateHrKpi();
+            $('#filter-status-hr').trigger('change');
+          });
+
+          $feedback
+            .removeClass('status-error')
+            .addClass('status-success')
+            .text('Status tiket ' + ticketId + ' berhasil diperbarui menjadi ' + decision.toUpperCase() + ' melalui AJAX.')
+            .fadeIn(250);
+        },
+        error: function(jqXHR, textStatus) {
+          $actionBox.find('button').prop('disabled', false);
+          $feedback
+            .removeClass('status-success')
+            .addClass('status-error')
+            .text('Gagal menyimpan keputusan HR (' + textStatus + '). Silakan coba lagi.')
+            .fadeIn(250);
+        }
+      });
+    });
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI APLIKASI & PEMULIHAN SESI LOGIN
+    // =========================================================================
+    loadSubmissionsStore();
+
+    var savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+    if (savedSession) {
+      try {
+        var parsedUser = JSON.parse(savedSession);
+        if (parsedUser && ACCOUNTS[parsedUser.email]) {
+          activeUser = ACCOUNTS[parsedUser.email];
+          enterWorkspace(activeUser);
+        }
+      } catch (e) {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
